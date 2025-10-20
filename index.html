@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Word Cloud — Demo limpio y minimalista</title>
+
+  <!-- Meta para accesibilidad / color theme -->
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Fav icon (SVG data URI minimal) -->
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="100%" height="100%" fill="%23010a13"/><circle cx="32" cy="32" r="18" fill="%23008cff"/></svg>'>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- HEADER: navegación principal con logo, buscador y menú -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Inicio">
+        <!-- Logo simple (SVG inline) -->
+        <a href="#" class="logo" title="Inicio">
+          <svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect width="48" height="48" rx="8" fill="#0b0f14"></rect>
+            <circle cx="24" cy="18" r="9" fill="#0b84ff"></circle>
+            <rect x="12" y="30" width="24" height="6" rx="3" fill="#ffffff"></rect>
+          </svg>
+          <span class="brand-text">Wordly</span>
+        </a>
+      </div>
+
+      <!-- Search (keyboard accessible) -->
+      <form class="search" role="search" aria-label="Buscar artículos">
+        <label for="search-input" class="visually-hidden">Buscar</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Buscar... (p. ej. cloud, diseño, tipografía)"
+               aria-describedby="search-help" />
+        <button type="submit" class="btn icon-btn" aria-label="Buscar">
+          <!-- magnifier -->
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+      </form>
+
+      <!-- Desktop nav -->
+      <nav class="main-nav" role="navigation" aria-label="Principal">
+        <ul>
+          <li><a href="#" class="nav-link">Explorar</a></li>
+          <li><a href="#" class="nav-link">Recursos</a></li>
+          <li><a href="#" class="nav-link">Precios</a></li>
+          <li><a href="#" class="nav-cta btn">Comenzar</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile menu toggle -->
+      <button class="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu (collapsible) -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <ul>
+        <li><a href="#">Explorar</a></li>
+        <li><a href="#">Recursos</a></li>
+        <li><a href="#">Precios</a></li>
+        <li><a href="#" class="btn block">Comenzar</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- MAIN: hero + grid de artículos / tarjetas -->
+  <main class="site-main" role="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1 id="hero-title">Explora ideas. Visualiza palabras.</h1>
+          <p class="lede">Herramientas limpias y rápidas para descubrir patrones en texto, crear nubes visuales y distribuir ideas con estilo minimalista.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#" role="button">Crear nube</a>
+            <a class="btn ghost" href="#" role="button">Ver tutorial</a>
+          </div>
+        </div>
+
+        <!-- Hero visual: placeholder SVG art (no externos) -->
+        <figure class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" role="img" focusable="false">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0b84ff"/><stop offset="1" stop-color="#00213a"/></linearGradient>
+            </defs>
+            <rect width="320" height="200" rx="14" fill="#05060a"/>
+            <g transform="translate(16,16)">
+              <circle cx="80" cy="60" r="36" fill="url(#g1)" opacity="0.95"/>
+              <rect x="150" y="20" width="120" height="36" rx="6" fill="#ffffff" opacity="0.06"/>
+              <rect x="150" y="70" width="90" height="24" rx="5" fill="#ffffff" opacity="0.04"/>
+              <g transform="translate(20,120)" fill="#ffffff" opacity="0.08">
+                <rect x="0" y="0" width="30" height="10" rx="3"></rect>
+                <rect x="40" y="0" width="70" height="10" rx="3"></rect>
+              </g>
+            </g>
+          </svg>
+          <figcaption class="visually-hidden">Visualización conceptual de nubes de palabras</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION: Grid of articles / cards -->
+    <section class="cards-section container" aria-labelledby="cards-title">
+      <h2 id="cards-title" class="section-title">Artículos y recursos</h2>
+
+      <!-- Filters row -->
+      <div class="filters">
+        <label for="filter-select" class="visually-hidden">Filtrar</label>
+        <select id="filter-select" class="select">
+          <option value="all">Todos</option>
+          <option value="diseño">Diseño</option>
+          <option value="tutorial">Tutorial</option>
+          <option value="casos">Casos</option>
+        </select>
+
+        <div class="sort">
+          <label class="visually-hidden" for="sort-by">Ordenar</label>
+          <select id="sort-by" class="select">
+            <option value="latest">Más recientes</option>
+            <option value="popular">Populares</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards grid (responsive) -->
+      <div class="cards-grid" id="cards-grid">
+        <!-- Article card template (multiple instances) -->
+        <article class="card reveal" data-tags="diseño" tabindex="0" aria-labelledby="card-1-title">
+          <div class="card-media" aria-hidden="true">
+            <!-- small inline SVG graphic as placeholder image -->
+            <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+              <rect width="200" height="120" rx="8" fill="#051017"></rect>
+              <circle cx="50" cy="40" r="28" fill="#0b84ff" opacity="0.95"></circle>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 id="card-1-title">Diseño minimalista para nubes de palabras</h3>
+            <p class="muted">Principios de contraste, espacio y tipografía para maximizar legibilidad.</p>
+            <div class="card-meta">
+              <time datetime="2025-10-01">Oct 1, 2025</time>
+              <a class="small-link" href="#" aria-label="Leer artículo">Leer →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-tags="tutorial" tabindex="0" aria-labelledby="card-2-title">
+          <div class="card-media">
+            <svg viewBox="0 0 200 120"><rect width="200" height="120" rx="8" fill="#02121a"></rect><rect x="24" y="28" width="150" height="18" rx="6" fill="#ffffff" opacity="0.06"/></svg>
+          </div>
+          <div class="card-body">
+            <h3 id="card-2-title">Crear tu primera nube interactiva</h3>
+            <p class="muted">Paso a paso con JavaScript puro y rendimiento en mente.</p>
+            <div class="card-meta">
+              <time datetime="2025-09-20">Sep 20, 2025</time>
+              <a class="small-link" href="#">Leer →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-tags="casos" tabindex="0" aria-labelledby="card-3-title">
+          <div class="card-media">
+            <svg viewBox="0 0 200 120"><rect width="200" height="120" rx="8" fill="#051017"></rect><circle cx="150" cy="70" r="22" fill="#0b84ff" /></svg>
+          </div>
+          <div class="card-body">
+            <h3 id="card-3-title">Estudio de caso: visualización para investigación</h3>
+            <p class="muted">Cómo una visualización sencilla ayudó a comunicar resultados clave.</p>
+            <div class="card-meta">
+              <time datetime="2025-08-10">Aug 10, 2025</time>
+              <a class="small-link" href="#">Leer →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Add a few more cards for layout fullness -->
+        <article class="card reveal" data-tags="diseño" tabindex="0" aria-labelledby="card-4-title">
+          <div class="card-media"><svg viewBox="0 0 200 120"><rect width="200" height="120" rx="8" fill="#02121a"/><rect x="20" y="25" width="120" height="18" rx="6" fill="#ffffff" opacity="0.05"/></svg></div>
+          <div class="card-body">
+            <h3 id="card-4-title">Tipografía: elegir fuentes para legibilidad</h3>
+            <p class="muted">Guía práctica sobre tamaños, alturas y pesos.</p>
+            <div class="card-meta">
+              <time datetime="2025-07-22">Jul 22, 2025</time>
+              <a class="small-link" href="#">Leer →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-tags="tutorial" tabindex="0" aria-labelledby="card-5-title">
+          <div class="card-media"><svg viewBox="0 0 200 120"><rect width="200" height="120" rx="8" fill="#04121a"/></svg></div>
+          <div class="card-body">
+            <h3 id="card-5-title">Optimizar rendimiento y carga</h3>
+            <p class="muted">Técnicas para minimizar repaints, reducir JS y priorizar contenido</p>
+            <div class="card-meta">
+              <time datetime="2025-06-30">Jun 30, 2025</time>
+              <a class="small-link" href="#">Leer →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h4 class="footer-title">Wordly</h4>
+        <p class="muted small">Minimal. Rápido. Accesible.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Productos</h5>
+        <ul>
+          <li><a href="#">Nube de palabras</a></li>
+          <li><a href="#">API visual</a></li>
+          <li><a href="#">Integraciones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Comunidad</h5>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Documentación</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-brand">
+        <p class="muted small">© <span id="year"></span> Wordly — All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Small accessible helper text -->
+  <p id="search-help" class="visually-hidden">Escribe texto y presiona Enter para buscar artículos en la página.</p>
+
+  <!-- App script -->
+  <script src="app.js" defer></script>
+</body>
+</html>
